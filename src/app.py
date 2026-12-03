@@ -13,7 +13,7 @@ from tabs.summary.page import get_page as get_summary_page
 # from tabs.bot_analysis.page import get_page as get_bot_analysis_page
 # from tabs.ai_prediction.page import get_page as get_ai_prediction_page
 
-app = Dash(__name__, title="CS3654 Dashboard: TwiBot Analysis", external_stylesheets=[dbc.themes.BOOTSTRAP])
+app = Dash(__name__, title="CS3654 Dashboard: Hotel Bookings Analysis", external_stylesheets=[dbc.themes.BOOTSTRAP])
 
 app.layout = html.Div(
     [

@@ -104,7 +104,7 @@ plt.legend(title='Hotel')
 plt.grid(alpha=0.3)
 plt.tight_layout()
 plt.savefig('figures/fig01_line_weekly_bookings.png', dpi=200)
-plt.show()
+# plt.show()
 
 #%% Fig 2: Grouped bar plot of market segment
 segment = df.groupby(['market_segment', 'status']).size().unstack(fill_value=0)[status_order]
@@ -124,7 +124,7 @@ plt.legend(title='Status')
 plt.grid(alpha=0.3)
 plt.tight_layout()
 plt.savefig('figures/fig02_grouped_bar_market_segment.png', dpi=200)
-plt.show()
+# plt.show()
 
 print((segment['Canceled'] / segment.sum(axis=1) * 100).round(2).sort_values(ascending=False))
 
@@ -147,7 +147,7 @@ plt.legend(title='Status')
 plt.grid(alpha=0.3)
 plt.tight_layout()
 plt.savefig('figures/fig03_stacked_bar_countries.png', dpi=200)
-plt.show()
+# plt.show()
 
 print((country['Canceled'] / country.sum(axis=1) * 100).round(2).sort_values(ascending=False))
 
@@ -166,7 +166,7 @@ plt.legend(title='Status')
 plt.grid(alpha=0.3)
 plt.tight_layout()
 plt.savefig('figures/fig04_count_deposit_type.png', dpi=200)
-plt.show()
+# plt.show()
 
 print((df.groupby('deposit_type')['is_canceled'].mean() * 100).round(2))
 
@@ -186,7 +186,7 @@ fig.suptitle('Share of Canceled vs Kept Bookings', fontsize=14)
 fig.legend(status_order, title='Status', loc='lower center', ncol=2)
 plt.tight_layout(rect=(0, 0.08, 1, 0.95))
 plt.savefig('figures/fig05_pie_cancellations.png', dpi=200)
-plt.show()
+# plt.show()
 
 #%% Fig 6: Histogram with KDE of lead time
 plt.figure(figsize=(11, 5))
@@ -200,7 +200,7 @@ plt.legend()
 plt.grid(alpha=0.3)
 plt.tight_layout()
 plt.savefig('figures/fig06_hist_kde_lead_time.png', dpi=200)
-plt.show()
+# plt.show()
 
 print(f"mean = {df['lead_time'].mean():.2f}, median = {df['lead_time'].median():.2f}, skew = {df['lead_time'].skew():.2f}")
 
@@ -218,7 +218,7 @@ plt.legend(title='Hotel')
 plt.grid(alpha=0.3)
 plt.tight_layout()
 plt.savefig('figures/fig07_density_adr_by_hotel.png', dpi=200)
-plt.show()
+# plt.show()
 
 print(df.groupby('hotel')['adr'].describe().round(2))
 
@@ -234,7 +234,7 @@ for ax in grid.axes.flat:
 grid.legend.set_title('Status')
 plt.suptitle('Pair Plot of Key Features (5,000 sample)', y=1.02)
 plt.savefig('figures/fig08_pairplot.png', dpi=200, bbox_inches='tight')
-plt.show()
+# plt.show()
 
 #%% Fig 9: Correlation heatmap
 corr = df[numeric_cols + ['is_canceled']].corr()
@@ -249,31 +249,27 @@ plt.ylabel('Feature')
 plt.xticks(rotation=45, ha='right')
 plt.tight_layout()
 plt.savefig('figures/fig09_correlation_heatmap.png', dpi=200)
-plt.show()
+# plt.show()
 
 print(corr['is_canceled'].drop('is_canceled').round(2).sort_values(key=abs, ascending=False))
 
 #%% Fig 10: QQ plots
-fig, axes = plt.subplots(1, 2, figsize=(13, 5))
+fig, ax = plt.subplots(figsize=(7, 5))
 
-stats.probplot(sample['adr'], dist='norm', plot=axes[0])
-axes[0].set_title('QQ Plot of ADR')
+stats.probplot(sample['adr'], dist='norm', plot=ax)
+ax.set_title('QQ Plot of ADR')
 
-stats.probplot(np.log1p(sample['lead_time']), dist='norm', plot=axes[1])
-axes[1].set_title('QQ Plot of log(1 + Lead Time)')
-
-for ax in axes:
-    ax.get_lines()[0].set(color=status_colors['Kept'], markersize=3, alpha=0.5, label='Sample Quantiles')
-    ax.get_lines()[1].set(color=status_colors['Canceled'], label='Normal Line')
-    ax.set_xlabel('Theoretical Quantiles')
-    ax.set_ylabel('Sample Quantiles')
-    ax.legend()
-    ax.grid(alpha=0.3)
+ax.get_lines()[0].set(color=status_colors['Kept'], markersize=3, alpha=0.5, label='Sample Quantiles')
+ax.get_lines()[1].set(color=status_colors['Canceled'], label='Normal Line')
+ax.set_xlabel('Theoretical Quantiles')
+ax.set_ylabel('Sample Quantiles')
+ax.legend()
+ax.grid(alpha=0.3)
 
 fig.suptitle('Normality Check (5,000 sample)', fontsize=14)
 plt.tight_layout()
 plt.savefig('figures/fig10_qq_plots.png', dpi=200)
-plt.show()
+# plt.show()
 
 #%% Fig 11: Box plot of lead time by status
 plt.figure(figsize=(9, 6))
@@ -287,7 +283,7 @@ plt.legend(title='Status')
 plt.grid(alpha=0.3)
 plt.tight_layout()
 plt.savefig('figures/fig11_box_lead_time.png', dpi=200)
-plt.show()
+# plt.show()
 
 print(df.groupby('status')['lead_time'].describe().round(2))
 
@@ -303,7 +299,7 @@ plt.legend(title='Status')
 plt.grid(alpha=0.3)
 plt.tight_layout()
 plt.savefig('figures/fig12_violin_adr.png', dpi=200)
-plt.show()
+# plt.show()
 
 #%% Fig 13: Area plot of monthly bookings by customer type
 monthly = df.set_index('arrival_date').groupby('customer_type').resample('MS').size().unstack(level=0, fill_value=0)
@@ -318,7 +314,7 @@ plt.legend(title='Customer Type', loc='upper left', bbox_to_anchor=(1.01, 1))
 plt.grid(alpha=0.3)
 plt.tight_layout()
 plt.savefig('figures/fig13_area_customer_type.png', dpi=200)
-plt.show()
+# plt.show()
 
 print((df['customer_type'].value_counts(normalize=True) * 100).round(2))
 
@@ -332,7 +328,7 @@ grid.ax_joint.legend(title='Status')
 grid.ax_joint.set_xlim(-10, 650)
 plt.suptitle('Lead Time vs ADR (Scatter)', y=1.02)
 plt.savefig('figures/fig14a_joint_scatter.png', dpi=200, bbox_inches='tight')
-plt.show()
+# plt.show()
 
 r, p = stats.pearsonr(df['lead_time'], df['adr'])
 print(f"Pearson r = {r:.2f}, p = {p:.2f}")
@@ -349,7 +345,7 @@ grid.set_axis_labels('Lead Time (days)', 'ADR (EUR per night)')
 grid.ax_joint.get_legend().set_title('Status')
 plt.suptitle('Lead Time vs ADR (KDE)', y=1.02)
 plt.savefig('figures/fig14b_joint_kde.png', dpi=200, bbox_inches='tight')
-plt.show()
+# plt.show()
 
 #%% Fig 15: 3D scatter of lead time, ADR and nights
 fig = plt.figure(figsize=(10, 8))
@@ -367,7 +363,7 @@ ax.legend(title='Status')
 ax.view_init(elev=22, azim=-55)
 plt.tight_layout()
 plt.savefig('figures/fig15_3d_scatter.png', dpi=200)
-plt.show()
+# plt.show()
 
 #%% Fig 16: Contour plot of lead time vs ADR
 # estimate the 2D density on a grid, then draw its contours
@@ -386,7 +382,7 @@ plt.ylabel('ADR (EUR per night)')
 plt.grid(alpha=0.3)
 plt.tight_layout()
 plt.savefig('figures/fig16_contour.png', dpi=200)
-plt.show()
+# plt.show()
 
 #%% Fig 17: Subplots, who cancels?
 df['lead_bucket'] = pd.cut(df['lead_time'], [-1, 7, 30, 90, 180, 365, 800],
@@ -420,4 +416,4 @@ for ax, (col, title, xlabel) in zip(axes.flat, panels):
 fig.suptitle('Who Cancels? Cancellation Rate Across Booking Attributes', fontsize=15)
 plt.tight_layout()
 plt.savefig('figures/fig17_subplots_who_cancels.png', dpi=200)
-plt.show()
+# plt.show()
