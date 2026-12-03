@@ -53,9 +53,9 @@ Build, push, and deploy the backend:
 export REGION=us-east1
 export PROJECT_ID=YOUR_PROJECT_ID
 export REPOSITORY=cs3654
-export BACKEND_IMAGE=$REGION-docker.pkg.dev/$PROJECT_ID/$REPOSITORY/backend:latest
+export BACKEND_IMAGE=$REGION-docker.pkg.phase_one/$PROJECT_ID/$REPOSITORY/backend:latest
 
-gcloud auth configure-docker $REGION-docker.pkg.dev
+gcloud auth configure-docker $REGION-docker.pkg.phase_one
 docker build -f Dockerfile.backend -t $BACKEND_IMAGE .
 docker push $BACKEND_IMAGE
 gcloud run deploy cs3654-backend \
@@ -101,7 +101,7 @@ CMD exec python -m src.frontend.app
 Build and deploy the frontend:
 
 ```bash
-export FRONTEND_IMAGE=$REGION-docker.pkg.dev/$PROJECT_ID/$REPOSITORY/frontend:latest
+export FRONTEND_IMAGE=$REGION-docker.pkg.phase_one/$PROJECT_ID/$REPOSITORY/frontend:latest
 
 docker build -f Dockerfile.frontend -t $FRONTEND_IMAGE .
 docker push $FRONTEND_IMAGE

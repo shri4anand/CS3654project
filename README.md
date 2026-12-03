@@ -1,5 +1,5 @@
 # CS3654 Final Project
-This code holds the dashboard for the final CS3654 project. The Dataset of interest is [Twitter-Bot Detection Dataset](https://www.kaggle.com/datasets/goyaladi/twitter-bot-detection-dataset/data).
+This code holds the dashboard for the final CS3654 project. The Dataset of interest is [Hotel booking demand]([https://www.kaggle.com/datasets/goyaladi/twitter-bot-detection-dataset/data](https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand/data)).
 
 
 Authors: Rudra Patel, and Shriram Anand
