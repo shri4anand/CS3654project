@@ -7,7 +7,7 @@ import pandas as pd
 import numpy as np
 
 # import specific pages
-from src.frontend.tabs.summary.page import get_page as get_summary_page
+from tabs.summary.page import get_page as get_summary_page
 
 # WIP
 # from tabs.bot_analysis.page import get_page as get_bot_analysis_page
