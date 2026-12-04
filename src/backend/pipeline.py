@@ -1,12 +1,26 @@
-"Dimensionality reduction and feature selection: PCA, LDA, backward stepwise, VIF."
+"""Run the full backend pipeline and write artifacts for the dashboard.
+
+Usage (from repo root):
+    python -m src.backend.pipeline                 # full run
+    python -m src.backend.pipeline --fast          # quicker run for development
+    python -m src.backend.pipeline --data path/to/hotel_bookings.csv
+
+Outputs (in outputs/):
+    clean_data.parquet      cleaned rows the dashboard plots from
+    results.json            every statistic / test / model score
+    model_results.csv       CV metrics table
+    best_model.joblib       fitted best model + feature columns, for the inference tab
+"""
+import argparse
+import json
+import os
+import time
 import warnings
 
+import joblib
 import numpy as np
 import pandas as pd
-import statsmodels.api as sm
-from sklearn.decomposition import PCA
-from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
-from sklearn.preprocessing import StandardScaler
-from statsmodels.stats.outliers_influence import variance_inflation_factor
 
-SEED = 5764
+from . import data, models, outliers, stats_tests, transform
+
+OUT = "outputs"
