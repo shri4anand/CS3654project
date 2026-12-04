@@ -10,3 +10,7 @@ seaborn
 scipy
 prettytable
 kagglehub
+scikit-learn
+statsmodels
+joblib
+pyarrow
